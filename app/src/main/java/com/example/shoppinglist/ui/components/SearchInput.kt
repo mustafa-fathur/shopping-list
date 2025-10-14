@@ -1,15 +1,19 @@
-package com.example.shoppinglist.component
+package com.example.shoppinglist.ui.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.shoppinglist.ui.theme.ShoppingListTheme
 
 @Composable
 fun SearchInput(query: String, onQueryChange: (String) -> Unit) {
@@ -24,4 +28,19 @@ fun SearchInput(query: String, onQueryChange: (String) -> Unit) {
             = "Search Icon")
         }
     )
+}
+
+@Preview(name = "Search Input Preview", showBackground = true)
+@Composable
+fun SearchInputPreview() {
+    ShoppingListTheme {
+        Surface (
+            modifier = Modifier.padding(16.dp),
+        ) {
+            SearchInput(
+                query = "",
+                onQueryChange = {}
+            )
+        }
+    }
 }
