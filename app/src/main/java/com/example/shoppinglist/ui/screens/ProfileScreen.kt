@@ -122,7 +122,7 @@ fun ProfileInformation(
     birthPlace: String,
     birthDate: String,
     speciality: String,
-    gender: Boolean // false = Male, true = Female
+    gender: Boolean // false = Laki, true = Perempuan
 ) {
     Card(
         modifier = Modifier

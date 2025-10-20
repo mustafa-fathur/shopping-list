@@ -12,7 +12,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material3.Divider
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -65,7 +65,7 @@ fun SettingScreen(navController: NavHostController) {
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
 
-                // --- Dark Mode Setting ---
+                // Atur Tema
                 SimpleSettingItem(
                     title = "Dark Mode",
                     icon = Icons.Default.Check
@@ -76,9 +76,9 @@ fun SettingScreen(navController: NavHostController) {
                     )
                 }
 
-                Divider()
+                HorizontalDivider()
 
-                // --- Notifications Setting ---
+                // Notip
                 SimpleSettingItem(
                     title = "Notifications",
                     icon = Icons.Default.Notifications
@@ -93,9 +93,6 @@ fun SettingScreen(navController: NavHostController) {
     )
 }
 
-/**
- * A simple, reusable row for a setting item.
- */
 @Composable
 private fun SimpleSettingItem(
     title: String,
@@ -117,7 +114,7 @@ private fun SimpleSettingItem(
         Text(
             text = title,
             style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.weight(1f) // Pushes the switch to the end
+            modifier = Modifier.weight(1f)
         )
         content() // This is where the Switch is placed
     }

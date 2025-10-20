@@ -118,7 +118,10 @@ fun ShoppingListScreen(navController: NavHostController) {
                         onQueryChange = { searchQuery = it }
                     )
                     Spacer(modifier = Modifier.height(16.dp))
-                    ShoppingListItems(items = filteredItems)
+                    ShoppingListItems(
+                        items = filteredItems,
+                        navController = navController
+                    )
                 }
             }
         )
@@ -126,7 +129,7 @@ fun ShoppingListScreen(navController: NavHostController) {
 }
 
 @Composable
-fun ShoppingListItems(items: List<String>) {
+fun ShoppingListItems(items: List<String>, navController: NavHostController) {
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
@@ -135,13 +138,16 @@ fun ShoppingListItems(items: List<String>) {
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         items(items, key = { it }) { item ->
-            AnimatedShoppingListItem(item = item)
+            AnimatedShoppingListItem(
+                item = item,
+                navController = navController
+            )
         }
     }
 }
 
 @Composable
-fun AnimatedShoppingListItem(item: String) {
+fun AnimatedShoppingListItem(item: String, navController: NavHostController) {
     var isVisible by remember { mutableStateOf(false) }
 
     // Trigger animasi saat item pertama kali muncul
@@ -155,12 +161,12 @@ fun AnimatedShoppingListItem(item: String) {
         enter = fadeIn(animationSpec = tween(600)) +
                 expandVertically(animationSpec = tween(600))
     ) {
-        ShoppingListItem(item)
+        ShoppingListItem(item, navController = navController)
     }
 }
 
 @Composable
-fun ShoppingListItem(item: String) {
+fun ShoppingListItem(item: String, navController: NavHostController) {
     var isSelected by remember { mutableStateOf(false) }
     var isPressed by remember { mutableStateOf(false) }
 
@@ -203,7 +209,7 @@ fun ShoppingListItem(item: String) {
                 clip = false
             )
             .clickable {
-                isSelected = !isSelected
+                navController.navigate("shopping-list-detail/$item")
             },
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
